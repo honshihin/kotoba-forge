@@ -12,7 +12,7 @@ flow. / 把门面承诺与代码对齐，再加一键全流程。
   (previously the patcher existed but was never called).
 - **Dictionary alignment by id**: batch entries are matched by their
   stable id, never by position; mismatches are skipped and counted.
-- **Patch tables have an入口**: `backfill --patch-tables` applies
+- **Patch tables are wired in**: `backfill --patch-tables` applies
   `script_operands` rewrites for 122 script operands and can scope
   plugins.js patching; `--keep-keys` adds identifier keys.
 - **`kotoba init` / `kotoba run`**: a `kotoba.toml` project config
