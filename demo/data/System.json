@@ -1,0 +1,21 @@
+{
+ "gameTitle": "村口の勇者",
+ "currencyUnit": "Ｇ",
+ "elements": [
+  "",
+  "炎",
+  "氷"
+ ],
+ "skillTypes": [
+  "",
+  "魔法"
+ ],
+ "equipTypes": [
+  "",
+  "武器"
+ ],
+ "basic": [
+  "レベル",
+  "体力"
+ ]
+}

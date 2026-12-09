@@ -1,0 +1,6 @@
+{
+  "_comment": "Project-owned patch tables for the backfill patch layer. The engine ships empty; every entry belongs to YOUR project. / 项目自备的补丁对照表，引擎出厂为空，条目全是项目自己的。",
+  "script_operands": {},
+  "plugin_leaves": {},
+  "plugin_scope": []
+}

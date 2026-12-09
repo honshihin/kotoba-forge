@@ -1,0 +1,23 @@
+[
+ null,
+ {
+  "id": 1,
+  "name": "りんごを食べる",
+  "trigger": 0,
+  "switchId": 1,
+  "list": [
+   {
+    "code": 405,
+    "indent": 0,
+    "parameters": [
+     "\\V[1] は \\C[2]りんご\\C[0] を食べた！"
+    ]
+   },
+   {
+    "code": 0,
+    "indent": 0,
+    "parameters": []
+   }
+  ]
+ }
+]

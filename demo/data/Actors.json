@@ -1,0 +1,19 @@
+[
+ null,
+ {
+  "id": 1,
+  "name": "ゆうしゃ",
+  "nickname": "村口の少年",
+  "profile": "村口に住む少年。りんごが大好き。",
+  "description": "",
+  "note": "<hero>"
+ },
+ {
+  "id": 2,
+  "name": "みせぬし",
+  "nickname": "店主のおばあさん",
+  "profile": "村口で店を開いている。",
+  "description": "",
+  "note": ""
+ }
+]

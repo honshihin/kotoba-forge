@@ -1,0 +1,118 @@
+{
+ "displayName": "村口",
+ "width": 13,
+ "height": 9,
+ "events": [
+  null,
+  {
+   "id": 1,
+   "name": "店主",
+   "pages": [
+    {
+     "list": [
+      {
+       "code": 101,
+       "indent": 0,
+       "parameters": [
+        "",
+        0,
+        0,
+        2,
+        "みせぬし"
+       ]
+      },
+      {
+       "code": 401,
+       "indent": 0,
+       "parameters": [
+        "いらっしゃい！　りんごは 3 Ｇだよ。"
+       ]
+      },
+      {
+       "code": 102,
+       "indent": 0,
+       "parameters": [
+        [
+         "りんごを買う",
+         "やめる"
+        ],
+        1,
+        0,
+        2,
+        0
+       ]
+      },
+      {
+       "code": 402,
+       "indent": 0,
+       "parameters": [
+        0,
+        "りんごを買う"
+       ]
+      },
+      {
+       "code": 401,
+       "indent": 1,
+       "parameters": [
+        "ありがとう！　はい、りんごだよ。"
+       ]
+      },
+      {
+       "code": 402,
+       "indent": 0,
+       "parameters": [
+        1,
+        "やめる"
+       ]
+      },
+      {
+       "code": 401,
+       "indent": 1,
+       "parameters": [
+        "また来てね。"
+       ]
+      },
+      {
+       "code": 357,
+       "indent": 0,
+       "parameters": [
+        "DemoGreeting",
+        "",
+        "",
+        {
+         "Text": "今日もいい天気だね。",
+         "TargetEventIdOrName": "みせぬし"
+        }
+       ]
+      },
+      {
+       "code": 320,
+       "indent": 0,
+       "parameters": [
+        1,
+        0,
+        "ゆうしゃ"
+       ]
+      },
+      {
+       "code": 122,
+       "indent": 0,
+       "parameters": [
+        1,
+        1,
+        0,
+        4,
+        "' 村口でりんごを買おう！'"
+       ]
+      },
+      {
+       "code": 0,
+       "indent": 0,
+       "parameters": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+# Never commit a real game's data or translations / 不要提交真实游戏数据与译文
+/original/
+/private-batches/
