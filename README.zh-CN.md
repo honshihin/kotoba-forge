@@ -1,8 +1,14 @@
-# KOTOBA FORGE（言の鍛冶場）
+<p align="center">
+  <img src="assets/banner.svg" alt="KOTOBA FORGE" width="880">
+</p>
 
-[English](README.md) | **简体中文** | [日本語](README.ja.md)
+<p align="center">
+[![License: MIT](https://img.shields.io/badge/license-MIT-e4572e.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-252c52.svg)](pyproject.toml)
+[![Pipeline](https://img.shields.io/badge/pipeline-5%20stages-2e2a4e.svg)](#)
+</p>
 
-**翻，不坏。**
+<p align="center">[English](README.md) | **简体中文** | [日本語](README.ja.md)</p>
 
 一个纯 Python 的 RPG Maker MV/MZ 本地化工程管线：抽取全部可译文本、
 切分翻译包、机械质检、安全回填、裁剪字体——不弄坏控制符、

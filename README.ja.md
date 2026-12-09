@@ -1,8 +1,14 @@
-# KOTOBA FORGE（言の鍛冶場）
+<p align="center">
+  <img src="assets/banner.svg" alt="KOTOBA FORGE" width="880">
+</p>
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+<p align="center">
+[![License: MIT](https://img.shields.io/badge/license-MIT-e4572e.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-252c52.svg)](pyproject.toml)
+[![Pipeline](https://img.shields.io/badge/pipeline-5%20stages-2e2a4e.svg)](#)
+</p>
 
-**壊さないための、RPGツクール翻訳工房。**
+<p align="center">[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**</p>
 
 RPG Maker MV/MZ プロジェクトのローカライズのための、純 Python 製
 CLI パイプラインです。翻訳可能な文字列をすべて抽出し、翻訳バッチに

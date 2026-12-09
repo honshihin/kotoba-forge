@@ -1,8 +1,14 @@
-# KOTOBA FORGE
+<p align="center">
+  <img src="assets/banner.svg" alt="KOTOBA FORGE" width="880">
+</p>
 
-**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+<p align="center">
+[![License: MIT](https://img.shields.io/badge/license-MIT-e4572e.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-252c52.svg)](pyproject.toml)
+[![Pipeline](https://img.shields.io/badge/pipeline-5%20stages-2e2a4e.svg)](#pipeline)
+</p>
 
-**Translate RPG Maker games — without breaking them.**
+<p align="center">**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)</p>
 
 A pure-Python CLI pipeline for localizing RPG Maker MV/MZ projects:
 extract every translatable string, split it into translation batches,
