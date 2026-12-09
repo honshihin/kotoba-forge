@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kotoba-forge"
-version = "0.1.0"
+version = "0.2.0"
 description = "Translate RPG Maker MV/MZ games — without breaking them. 翻，不坏：防炸机本地化工程管线。"
 readme = "README.md"
 license = { text = "MIT" }

@@ -67,6 +67,8 @@ rename commands and control codes, with a reference translation.
 ## Roadmap
 
 - v0.1 — the five stages above
+- v0.2 — MV 356, plugins.js wiring, id-aligned backfill, `kotoba.toml` + one-command `run`, `--dry-run`
+- v0.3 — open plugin-rule library + `inspect`; language pairs & CSV / ParaTranz / PO interchange
 - v1.1 — image-text localization module (UI pictures)
 
 ## License

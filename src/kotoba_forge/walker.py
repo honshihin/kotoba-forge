@@ -36,6 +36,19 @@ def process_commands(cmds, loc, fn):
                     for x in p[0]]
         elif code == 402 and len(p) >= 2 and isinstance(p[1], str):
             p[1] = fn(p[1], loc + ":choicebranch") or p[1]
+        elif code == 356 and p and isinstance(p[0], str):
+            # MV plugin command: one string "CommandName arg arg ...".
+            # The first token is the command identifier and is never
+            # touched; only the argument tail is walked as one slot.
+            head, sep, tail = p[0].partition(" ")
+            if sep and tail:
+                new_tail = fn(tail, loc + ":pluginmv")
+                if new_tail:
+                    p[0] = head + " " + new_tail
+        elif code == 122 and len(p) >= 5 and isinstance(p[4], str):
+            # "Control Variables" script operand. Never extracted; the
+            # backfill patch layer rewrites it from the patch tables.
+            p[4] = fn(p[4], loc + ":script122") or p[4]
         elif code == 357 and len(p) >= 4 and isinstance(p[3], dict):
             for k in list(p[3].keys()):
                 if isinstance(p[3][k], str):

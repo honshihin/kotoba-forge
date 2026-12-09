@@ -105,7 +105,7 @@ def check_pairs(pairs, glossary=(), contamination=(), max_width=104):
                 if term_jp in jp and term_zh not in txt:
                     warnings.append(f"{tag}: glossary drift, "
                                     f"{term_jp} should be {term_zh}")
-            for line in txt.split("\\n"):
+            for line in re.split(r"\\n|\n", txt):
                 if est_width(line) > max_width:
                     warnings.append(f"{tag}: line may overflow "
                                     f"(est. width {est_width(line)})")

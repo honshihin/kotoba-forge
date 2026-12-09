@@ -51,6 +51,14 @@ kotoba backfill --src 游戏/data路径 --batches batches --out build/data
 kotoba font-subset --batches batches --out-dir build/fonts --font 你的字体.ttf
 ```
 
+嫌五条命令分开敲麻烦，可以用项目配置一键跑全程：
+
+```bash
+kotoba init                     # 生成 kotoba.toml，填上你的路径
+kotoba run                      # 抽取→分包→（有译文时）质检→回填→裁字体
+kotoba backfill --dry-run …     # 回填先预览：将改多少、护住多少，不落盘
+```
+
 核心管线零第三方依赖；`font-subset` 需要 `fonttools`
 （`pip install kotoba-forge[fonts]`）。
 
@@ -63,6 +71,8 @@ kotoba font-subset --batches batches --out-dir build/fonts --font 你的字体.t
 ## 路线图
 
 - v0.1——上面五环
+- v0.2——MV 356、plugins.js 接线、按编号对齐回填、`kotoba.toml`＋一键 `run`、`--dry-run` 预览
+- v0.3——开放插件规则库＋`inspect` 风险体检；语言对放开与 CSV / ParaTranz / .po 互通
 - v1.1——图片文字本地化模块（UI 贴图）
 
 ## 许可

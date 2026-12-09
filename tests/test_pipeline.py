@@ -41,7 +41,8 @@ class PipelineTest(unittest.TestCase):
         errors, warnings = qa.check_pairs(qa.load_pairs(bdir, bdir))
         self.assertEqual(errors, [], f"qa errors: {errors}")
         out = os.path.join(self.tmp, "build")
-        dictionary = backfill.load_dictionary(bdir)
+        dictionary, align = backfill.load_dictionary(bdir)
+        self.assertEqual(align["skipped"], 0)
         stats = backfill.backfill_dir(DEMO_DATA, out, dictionary)
         self.assertGreater(stats["replaced"], 15)
         actors = json.load(open(os.path.join(out, "Actors.json"),

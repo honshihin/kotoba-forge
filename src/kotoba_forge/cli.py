@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 
-from . import backfill, chunk, extract, font_subset, qa
+from . import backfill, chunk, extract, flow, font_subset, qa
 
 
 def build_parser():
@@ -17,6 +17,9 @@ def build_parser():
     e = sub.add_parser("extract", help="extract strings from data/*.json")
     e.add_argument("--src", required=True, help="project data/ directory")
     e.add_argument("--out", required=True, help="output JSON file")
+    e.add_argument("--plugins-js",
+                   help="js/plugins.js path (default: auto-detect "
+                        "next to the data/ directory)")
     e.set_defaults(func=extract.run)
 
     c = sub.add_parser("chunk", help="split extracted entries into batches")
@@ -39,7 +42,25 @@ def build_parser():
     b.add_argument("--src", required=True, help="original data/ directory")
     b.add_argument("--batches", required=True, help="batches directory")
     b.add_argument("--out", required=True, help="output data/ directory")
+    b.add_argument("--keep-keys",
+                   help="extra plugin identifier keys to keep untranslated, "
+                        "comma-separated")
+    b.add_argument("--patch-tables",
+                   help="project patch tables JSON (script_operands, "
+                        "plugin_scope)")
+    b.add_argument("--dry-run", action="store_true",
+                   help="report what would change, write nothing")
     b.set_defaults(func=backfill.run)
+
+    i = sub.add_parser("init", help="write a kotoba.toml project config")
+    i.add_argument("--config", default="kotoba.toml")
+    i.set_defaults(func=flow.init_run)
+
+    r = sub.add_parser("run", help="run the whole pipeline from kotoba.toml")
+    r.add_argument("--config", default="kotoba.toml")
+    r.add_argument("--dry-run", action="store_true",
+                   help="backfill reports changes without writing")
+    r.set_defaults(func=flow.run_pipeline)
 
     f = sub.add_parser("font-subset", help="subset fonts to used glyphs")
     f.add_argument("--batches", required=True)
