@@ -72,6 +72,7 @@ kotoba font-subset --batches batches --out-dir build/fonts --font YourFont.ttf
 - v0.1——上記5ステージ
 - v0.2——MV 356、plugins.js 連携、ID 照合バックフィル、`kotoba.toml`＋一括 `run`、`--dry-run`
 - v0.3——プラグインルールライブラリ＋`inspect`、言語ペアと CSV / ParaTranz / PO 互換
+- v0.5——任意の翻訳レイヤー（サブスク型 Agent 向け：バッチ受け渡し、回収照合、用語ロック；本体はモデルに依存しない）
 - v1.1——画像内テキストのローカライズモジュール（UI 画像）
 
 ## ライセンス

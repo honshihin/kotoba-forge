@@ -73,6 +73,7 @@ kotoba backfill --dry-run …     # 回填先预览：将改多少、护住多�
 - v0.1——上面五环
 - v0.2——MV 356、plugins.js 接线、按编号对齐回填、`kotoba.toml`＋一键 `run`、`--dry-run` 预览
 - v0.3——开放插件规则库＋`inspect` 风险体检；语言对放开与 CSV / ParaTranz / .po 互通
+- v0.5——可选翻译层（订阅 Agent 友好：分包递送、回收对齐、术语锁死；本体不绑任何模型）
 - v1.1——图片文字本地化模块（UI 贴图）
 
 ## 许可
