@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/pipeline-5%20stages-2e2a4e.svg" alt="Pipeline: 5 stages">
 </p>
 
-<p align="center"><a href="README.md">English</a> | <strong>简体中文</strong> | <a href="README.ja.md">日本語</a></p>
+<p align="center"><strong>简体中文</strong> | <a href="README.md">English</a> | <a href="README.ja.md">日本語</a></p>
 
 一个纯 Python 的 RPG Maker MV/MZ 本地化工程管线：抽取全部可译文本、
 切分翻译包、机械质检、安全回填、裁剪字体——不弄坏控制符、

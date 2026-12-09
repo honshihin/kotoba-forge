@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/pipeline-5%20stages-2e2a4e.svg" alt="Pipeline: 5 stages">
 </p>
 
-<p align="center"><strong>English</strong> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> | <strong>English</strong> | <a href="README.ja.md">日本語</a></p>
 
 A pure-Python CLI pipeline for localizing RPG Maker MV/MZ projects:
 extract every translatable string, split it into translation batches,
