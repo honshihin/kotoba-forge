@@ -1,6 +1,5 @@
 {
-  "_comment": "Project-owned patch tables for the backfill patch layer. The engine ships empty; every entry belongs to YOUR project. / 项目自备的补丁对照表，引擎出厂为空，条目全是项目自己的。",
+  "_comment": "Project-owned patch tables for backfill. The engine ships empty; every entry belongs to YOUR project. script_operands: exact substrings of 122 script operands to rewrite. plugin_scope: names of the plugins whose plugins.js parameters may be patched (omit the key to allow all; identifier keys and same-text values stay protected either way). / 项目自备的补丁对照表，引擎出厂为空。script_operands：122 脚本操作数中要替换的子串；plugin_scope：允许补丁 plugins.js 参数的插件名（省略则全部允许，标识符键与同文值仍受保护）。",
   "script_operands": {},
-  "plugin_leaves": {},
   "plugin_scope": []
 }

@@ -15,6 +15,9 @@ Hard rules / 硬规矩:
 3. The locked glossary wins. 术语以锁版术语表为准。
 4. Runtime references like \n[1] are NOT replaced with translated names.
    \n[1] 这类运行时引用原样保留。
-5. Entries whose first_ref contains "plugin." may be runtime
-   identifiers — flag them in note instead of guessing.
-   first_ref 含 plugin. 的条目可能为内部标识符，在 note 里标出、不要猜。
+5. Entries with "kind": "plugin" come from plugin parameters (MZ 357,
+   MV 356, js/plugins.js) and may be runtime identifiers — flag them in
+   note instead of guessing. Backfill keeps the source text for known
+   identifier keys and for plugin values that also appear as normal text.
+   "kind": "plugin" 的条目来自插件参数，可能是内部标识符，在 note 里标出、
+   不要猜。回填对已知标识符键名、以及与正文同文的插件值保留原文。

@@ -9,10 +9,13 @@ from __future__ import annotations
 import json
 import os
 
+from .errors import InputDataError
+from .paths import guard_not_inputs
+
 
 def infer_kind(entry):
     ref = entry.get("locations", [""])[0]
-    if ":plugin." in ref:
+    if ":plugin." in ref or ref.endswith(":pluginmv"):
         return "plugin"
     if ref.endswith(".name") or ":namebox" in ref or ":rename" in ref:
         return "name"
@@ -34,12 +37,22 @@ def make_batches(entries, size=250):
 
 
 def run(args):
-    with open(args.extract, encoding="utf-8") as f:
-        entries = json.load(f)
+    try:
+        with open(args.extract, encoding="utf-8-sig") as f:
+            entries = json.load(f)
+    except (UnicodeDecodeError, ValueError) as e:
+        raise InputDataError(f"cannot parse {args.extract}: {e}") from e
+    if not isinstance(entries, list):
+        raise InputDataError(f"{args.extract} is not an extract output list")
     batches = make_batches(entries, size=args.size)
+    paths = [os.path.join(args.out_dir, f"batch-{n:03d}.json")
+             for n in range(1, len(batches) + 1)]
+    # Never overwrite the extract file this run is reading.
+    guard_not_inputs(paths, [args.extract],
+                     hint="Keep the extract file outside --out-dir or give "
+                          "it a name other than batch-NNN.json.")
     os.makedirs(args.out_dir, exist_ok=True)
-    for n, batch in enumerate(batches, 1):
-        path = os.path.join(args.out_dir, f"batch-{n:03d}.json")
+    for path, batch in zip(paths, batches):
         with open(path, "w", encoding="utf-8") as f:
             json.dump(batch, f, ensure_ascii=False, indent=1)
     print(f"entries: {len(entries)} -> batches: {len(batches)} "

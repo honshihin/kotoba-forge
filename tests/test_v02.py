@@ -56,8 +56,10 @@ class V02Test(unittest.TestCase):
 
     def test_plugins_js_strings_extracted(self):
         jps = {e["jp"] for e in self.full_entries()}
-        self.assertIn("挨拶プラグイン", jps)
         self.assertIn("いらっしゃい！", jps)
+        # v0.2.1 (KF-203): plugin descriptions are editor-only and were
+        # never written back, so they are no longer extracted.
+        self.assertNotIn("挨拶プラグイン", jps)
 
     def test_plugins_js_patched_by_backfill(self):
         from kotoba_forge import chunk

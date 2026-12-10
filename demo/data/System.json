@@ -10,12 +10,47 @@
   "",
   "魔法"
  ],
+ "weaponTypes": [
+  "",
+  "剣"
+ ],
+ "armorTypes": [
+  "",
+  "盾"
+ ],
  "equipTypes": [
   "",
   "武器"
  ],
- "basic": [
-  "レベル",
-  "体力"
- ]
+ "switches": [
+  "",
+  "りんご購入済み"
+ ],
+ "variables": [
+  "",
+  "所持りんご数"
+ ],
+ "titleBgm": {
+  "name": "村の朝",
+  "pan": 0,
+  "pitch": 100,
+  "volume": 90
+ },
+ "title1Name": "",
+ "terms": {
+  "basic": [
+   "レベル",
+   "体力"
+  ],
+  "commands": [
+   "戦う",
+   "逃げる"
+  ],
+  "params": [
+   "最大ＨＰ"
+  ],
+  "messages": {
+   "obtainItem": "%1を手に入れた！"
+  }
+ }
 }
