@@ -45,6 +45,7 @@ class State:
         self.project = None
         self.busy = threading.Lock()
         self.last_seen = time.time()
+        self.bye_at = 0.0  # desktop shell: pagehide time, 0 while open
         self.job = None
 
 
@@ -198,6 +199,17 @@ def _write_task(h, fn):
         h.st.busy.release()
 
 
+def r_ping(h, q):
+    h.st.bye_at = 0.0
+    return 200, {"ok": True}
+
+
+def r_bye(h, q):
+    h.json()
+    h.st.bye_at = time.time()
+    return 200, {"ok": True}
+
+
 def r_status(h, q):
     p = h.st.project
     return 200, {"project": p.summary() if p else None,
@@ -318,6 +330,7 @@ def r_model_cancel(h, q):
 
 
 ROUTES = {
+    ("GET", "ping"): r_ping, ("POST", "bye"): r_bye,
     ("GET", "status"): r_status, ("GET", "batches"): r_batches,
     ("GET", "entries"): r_entries, ("GET", "check"): r_check,
     ("GET", "preview"): r_preview, ("GET", "model-presets"): r_model_presets,

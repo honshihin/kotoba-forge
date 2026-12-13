@@ -3,4 +3,4 @@
 Translate RPG Maker games — without breaking them. 翻，不坏。
 """
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"

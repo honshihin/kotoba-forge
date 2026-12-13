@@ -56,6 +56,19 @@ qa ◀── batch-001-zh.json … ── backfill ──▶ build/data/*.json +
 font-subset ──▶ charset.txt + subset fonts
 ```
 
+## Windows 桌面版（v0.3.1）
+
+Windows x64 用户可到 [GitHub Releases](https://github.com/honshihin/kotoba-forge/releases)
+下载 v0.3.1 的 `KOTOBA-FORGE-v0.3.1-windows-x64.zip`，解压到普通
+文件夹（中文名、带空格都可以），双击 `KOTOBA FORGE.exe` 就能用，
+不用装 Python，也不用管理员权限。源码与命令行用法见下面的快速开始；
+尚未发布到 PyPI。
+
+- 界面由系统自带的 Microsoft Edge 显示，只在本机 `127.0.0.1` 运行，不是网站；没有 Edge 时会问你要不要改用默认浏览器。
+- 包没有代码签名，SmartScreen 可能拦一次：只从本仓库下载时，点「更多信息 → 仍要运行」。
+- 包内带 fontTools，TTF/OTF 可直接裁；WOFF2 需要 brotli，本包未带，暂裁不了。
+- 验证范围说清：发布前的桌面测试包已由维护者在 Windows 实机确认启动与窗口生命周期没问题；Windows 上的完整翻译流程与字体裁剪尚未逐项实机验证，macOS 尚未实机验证，真实厂家 Key 也未逐家实测。
+
 ## 快速开始
 
 ```bash
@@ -114,7 +127,10 @@ kotoba remap --old work/batches --new work/batches-new --out work/batches-remapp
 
 v0.3.0 起有真实的本地 UI：`kotoba ui`。界面按五步走——选游戏 → 抽文字 → 翻译 →
 检查 → 生成中文版，翻译与检查里嵌翻译工作台；一次只处理一个项目，
-原有 CLI 命令保留。
+原有 CLI 命令保留。v0.3.1 把界面改成桌面软件的样子：左侧五步直接
+显示每步结果，翻译工作台三栏（翻译包／条目／当前条目编辑与检查），
+底部状态栏常驻进度与检查结果，模型连接收进右侧抽屉；桌面版靠页面
+心跳判断窗口还开着，关窗后本机服务随之退出。
 
 ```bash
 kotoba ui
@@ -134,8 +150,8 @@ MiniMax、Ollama、LM Studio、llama.cpp 和自定义地址，地址与模型名
 的条目保持未翻，生成前照样过 QA。API Key 只留在本次页面内存里，不落盘；
 公网接口必须是 https，http 只用于本机或局域网模型。用云端 API 时游戏文本
 会发给你填写的服务并按那家的价格计费，国内服务还可能有内容审核——被拦的
-条目会单独留下。文件导入导出保留。尚未用真实厂家 Key 实调；Windows 与
-macOS 尚未实机验证。
+条目会单独留下。文件导入导出保留。尚未用真实厂家 Key 逐家实测；
+Windows 的验证范围见上面桌面版一节，macOS 尚未实机验证。
 
 ## 限制
 
@@ -148,7 +164,7 @@ macOS 尚未实机验证。
 - 插件自创的控制符不在内置表里；带 `[...]` 参数的字母控制符仍按名称与参数比较，其他写法无法识别。
 - T 编号按位置生成，游戏更新后需要 `kotoba remap`。
 - 回填的多文件替换不是事务：进程被强制终止时，可能留下新旧混合的文件和 `.kotoba-backup-*` 目录。
-- 开发实机为 Linux（Python 3.12），CI 在 Ubuntu 上跑 Python 3.10–3.12；Windows 与 macOS 尚未实机验证。
+- 开发实机为 Linux（Python 3.12），CI 在 Ubuntu 上跑 Python 3.10–3.12；Windows 只由维护者实机确认过桌面测试包的启动与窗口生命周期，完整翻译流程与字体裁剪尚未在 Windows 实机逐项验证；macOS 尚未实机验证。
 
 ## 示例工程
 
@@ -160,7 +176,8 @@ macOS 尚未实机验证。
 ## 路线图（计划，不是现有功能）
 
 - v0.1、v0.2——已发布
-- v0.3.0——本地 UI＋可选模型接口，含 v0.2.1 安全补丁（当前版本）
+- v0.3.0——本地 UI＋可选模型接口，含 v0.2.1 安全补丁
+- v0.3.1——桌面界面＋Windows x64 便携包（当前版本）
 - v0.3.x——跨平台 CI、PyPI 发布、输出格式保真
 - v0.4——开放插件规则库＋`inspect` 风险体检＋离线 HTML 报告
 - v0.4.x——稳定键、语言对放开、CSV / ParaTranz / .po 互通

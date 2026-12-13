@@ -68,13 +68,13 @@ function marked(text, spans) {
   var out = [], at = 0;
   (spans || []).forEach(function (s) {
     if (s[0] > at) out.push(text.slice(at, s[0]));
-    out.push(h("span", { class: "cc", title: "控制符，原样保留", text: text.slice(s[0], s[1]) }));
+    out.push(h("span", { class: "cc" + (text.slice(s[0], s[0] + 2) === "\\V" ? " cc-v" : ""), title: "控制符，原样保留", text: text.slice(s[0], s[1]) }));
     at = s[1];
   });
   out.push(text.slice(at));
   return out;
 }
-var STEPS = [["选游戏", "找到工程文件夹"], ["抽文字", "生成翻译包"], ["翻译", "工作台"], ["检查", "控制符 · 假名 · 术语"], ["生成中文版", "写到 build"]];
+var STEPS = [["选游戏", "找到工程文件夹"], ["抽文字", "生成翻译包"], ["翻译工作台", "逐条编辑"], ["检查", "尚未检查"], ["生成中文版", "写到 build"]];
 var S = { step: 0, project: null, batches: [], busy: null, err: null, extractRes: null,
   pick: { path: "", list: null, scan: null }, wb: { batch: "all", filter: "all", q: "", offset: 0, page: null, sel: null, dirty: {} },
   check: null, checkFilter: "error", preview: null, built: null, importRep: null };
@@ -84,17 +84,48 @@ function reachable(i) {
   if (!S.project) return false;
   return i === 1 || S.batches.length > 0;
 }
+function totals() {
+  return S.batches.reduce(function (a, b) { return [a[0] + b.done, a[1] + b.total, a[2] + b.errors]; }, [0, 0, 0]);
+}
+function stepSub(i) {
+  var t = totals();
+  if (i === 0) return S.project ? S.project.name : STEPS[0][1];
+  if (i === 1) return S.batches.length ? t[1] + " 条 · " + S.batches.length + " 个翻译包" : STEPS[1][1];
+  if (i === 2) return t[1] ? t[0] + " / " + t[1] + " 已翻" : STEPS[2][1];
+  if (i === 3) return S.checkStale ? "译文已改 · 需重查" : S.check ? S.check.errors + " 错误 · " + S.check.warnings + " 建议" : STEPS[3][1];
+  return S.built ? "已生成" : S.project ? "写到 " + S.project.build + "/" : STEPS[4][1];
+}
+function renderChrome() {
+  var t = totals(), card = document.getElementById("projcard"), bar = document.getElementById("statusbar");
+  card.textContent = "";
+  if (S.project) {
+    var rows = [["工程", S.project.name], ["条目", t[1] ? String(t[1]) : "未抽取"],
+      ["翻译包", S.batches.length ? S.batches.length + " 包" : "无"], ["源工程", "只读"], ["输出", S.project.build + "/"]];
+    card.appendChild(h("div", { class: "projcard" }, rows.map(function (r) {
+      return h("div", {}, h("span", { text: r[0] }), h("b", { text: r[1] }));
+    })));
+  }
+  var job = S.model && S.model.job;
+  var items = [S.busy ? "处理中" : "就绪",
+    t[1] ? "已翻 " + t[0] + "/" + t[1] : "尚未抽取",
+    S.checkStale ? "QA 已过期" : S.check ? "QA " + S.check.errors + " 错误 · " + S.check.warnings + " 建议" : "QA 未运行",
+    "原工程只读",
+    job && job.state === "running" ? "模型翻译中" : "模型：可选，未常驻连接"];
+  bar.textContent = "";
+  items.forEach(function (s, i) { bar.appendChild(h("span", { class: i ? "sb" : "sb sb-ready", text: s })); });
+}
 function renderSteps() {
   var ol = document.getElementById("steps"); ol.textContent = "";
   STEPS.forEach(function (s, i) {
     var ok = reachable(i);
     ol.appendChild(h("li", {}, h("button", { class: "step" + (i < S.step && ok ? " done" : ""), "aria-current": i === S.step ? "step" : null,
       disabled: !ok, onclick: function () { go(i); } }, h("span", { class: "n num", text: String(i + 1) }),
-      h("span", {}, h("b", { text: s[0] }), h("br"), h("span", { class: "sub note", text: s[1] })))));
+      h("span", {}, h("b", { text: s[0] }), h("br"), h("span", { class: "sub note", text: stepSub(i) })))));
   });
   var p = document.getElementById("proj"); p.textContent = "";
   p.appendChild(icon("folder"));
-  add(p, S.project ? ["工程：", h("b", { text: S.project.name })] : "还没有选择工程");
+  add(p, S.project ? [h("b", { text: S.project.name }), h("span", { class: "proj-root", text: S.project.root })] : "还没有选择工程");
+  renderChrome();
 }
 function go(i) {
   if (!reachable(i)) return;
@@ -252,7 +283,7 @@ function saveSel(thenMove) {
   var edits = {}; edits[r.id] = W.draft;
   W.saving = true; renderEd();
   return api("POST", "save", { batch: r.batch, version: W.page.versions[r.batch], edits: edits }).then(function (res) {
-    W.saving = false; W.page.versions[r.batch] = res.version; W.draft = null;
+    W.saving = false; W.page.versions[r.batch] = res.version; W.draft = null; S.checkStale = !!S.check; S.built = null;
     toast("已保存 " + r.id);
     var next = thenMove ? neighbour(thenMove) : r.id;
     return refreshBatches().then(function () { return loadPage(next); });
@@ -414,7 +445,7 @@ function renderEd() {
   if (focus) { var t = document.getElementById("zh"); t.focus(); t.selectionStart = t.selectionEnd = pos; }
 }
 function wbRight() {
-  var r = selRow(), side = h("aside", { class: "wb-right", "aria-label": "检查结果" }, h("h3", { text: "这一条的检查" }));
+  var r = selRow(), side = h("aside", { class: "wb-right", "aria-label": "当前条目" }, wbEditor(), h("h3", { text: "这一条的检查" }));
   if (!r) return side;
   var fs = r.findings.filter(function (f) { return f.code !== "QA-010"; });
   if (!r.zh.trim()) side.appendChild(h("div", { class: "find" }, h("p", { text: "还没有译文。没翻的条目生成时保留日文。" })));
@@ -454,7 +485,7 @@ document.addEventListener("keydown", function (e) {
 });
 function wbView() {
   var W = S.wb;
-  var mid = h("div", { class: "wb-mid" }, mobSel(), wbChips(), wbSearch(), wbList(), wbPager(), wbEditor());
+  var mid = h("div", { class: "wb-mid" }, mobSel(), wbChips(), wbSearch(), wbList(), wbPager());
   if (W.err) mid.insertBefore(wbErr(W.err), mid.firstChild);
   return h("div", { class: "wb", id: "wb" }, wbSide(), mid, wbRight());
 }
@@ -485,7 +516,7 @@ function importFiles(list) {
               function (e) { S.importRep.files.push({ file: f.name, accepted: 0, rejected: [], error: e.say || e.title }); });
     });
   });
-  chain.then(function () { S.importRep.busy = false; return refreshBatches(); }).then(function () { return loadPage(); }).then(render);
+  chain.then(function () { S.importRep.busy = false; S.checkStale = !!S.check; S.built = null; return refreshBatches(); }).then(function () { return loadPage(); }).then(render);
 }
 function importReport() {
   var R = S.importRep; if (!R) return null;
@@ -644,7 +675,8 @@ function modelPanel() {
   var M = modelState();
   if (!M.open) return h("div", { id: "model-panel" });
   var running = M.job && M.job.state === "running";
-  var body = [h("h2", { style: "margin:0;font-size:16px", text: "用模型翻译" }),
+  var body = [h("div", { class: "row2" }, h("h2", { style: "margin:0;font-size:16px", text: "用模型翻译" }),
+      h("button", { class: "btn sm ghost", id: "m-close", style: "margin-left:auto", onclick: function () { M.open = false; renderModel(); } }, "关闭")),
     h("p", { class: "note", style: "margin:0",
       text: "KOTOBA FORGE 本体不带模型。这里连接你自己的本地模型或 API，一个 OpenAI 兼容接口通吃；文件导入照常可用。" })];
   if (!M.presets) body.push(busyBox("正在读取预置…"));
@@ -668,19 +700,18 @@ function vTranslate() {
   var tot = S.batches.reduce(function (a, b) { return [a[0] + b.done, a[1] + b.total]; }, [0, 0]);
   var fi = h("input", { type: "file", id: "import-file", multiple: true, accept: ".json,application/json", class: "sr",
     onchange: function (e) { importFiles(e.target.files); e.target.value = ""; } });
-  var head = h("div", { class: "row2" }, h("h1", { tabindex: "-1", text: "翻译" }),
+  var head = h("div", { class: "row2" }, h("h1", { tabindex: "-1", text: "翻译工作台" }),
     h("span", { class: "num", style: "margin-left:auto", text: "已翻 " + tot[0] + " / " + tot[1] }),
     h("button", { class: "btn sm", id: "model-toggle", onclick: openModel }, "用模型翻译…"),
     h("label", { class: "btn sm", for: "import-file" }, icon("up"), "导入 batch-NNN-zh.json…"), fi);
-  var body = [head, box("info", "info", "三种翻法",
-    "连接你自己的本地模型或 API 直接翻；或把 " + S.project.work + "/batches/ 里的翻译包交给汉化组、ChatGPT / Claude / Gemini，翻好再导入；也可以在下面逐条改。哪种回来都要对编号、过检查。"),
+  var body = [head, h("p", { class: "note methods", text: "三种翻法：连接自己的本地模型或 API；把 " + S.project.work + "/batches/ 的翻译包交出去翻好再导入；或在下面逐条改。哪种回来都要对编号、过检查。" }),
     modelPanel(), importReport(), wbView()];
   if (!S.wb.page && !S.wb.loading) setTimeout(function () { loadPage(); }, 0);
   return sheet(true, body, tot[0] < tot[1] ? ["还有 ", h("b", { text: String(tot[1] - tot[0]) }), " 条没翻。没翻的生成时保留日文。"] : [h("b", { text: "全部翻完。" }), "去检查一遍。"],
     h("button", { class: "btn primary", id: "next", onclick: function () { go(3); } }, "下一步：检查"));
 }
 function runCheck() {
-  S.check = null; S.err = null;
+  S.check = null; S.checkStale = false; S.err = null;
   return api("GET", "check").then(function (r) { S.check = r; if (S.step === 3) render(); },
     function (e) { S.err = e; if (S.step === 3) render(); });
 }
@@ -731,8 +762,11 @@ function vCheck() {
   if (S.err) body.push(errBox(S.err));
   if (!c) { body.push(busyBox("正在运行检查（kotoba qa）…")); return sheet(false, body, "检查中…", null); }
   var lead = c.errors ? [h("b", { text: c.errors + " 个必须修的问题" }), "，修好之前不能生成中文版。"] : "没有必须修的问题。";
-  body.push(h("p", { class: "lead" }, lead), checkSeg(c), checkList(c));
-  return sheet(false, body, c.errors ? "还有必须修的问题。" : [h("b", { text: "检查通过。" })], checkBtns(c));
+  body.push(h("p", { class: "lead" }, lead),
+    h("div", { class: "facts check-facts" }, fact(c.errors, "必须修"), fact(c.warnings, "建议"),
+      fact(c.protected.length, "插件标识符已保护"), fact(c.batches, "个翻译包已检查")),
+    checkSeg(c), checkList(c));
+  return sheet(true, body, c.errors ? "还有必须修的问题。" : [h("b", { text: "检查通过。" })], checkBtns(c));
 }
 function checkBtns(c) {
   var re = h("button", { class: "btn ghost", id: "recheck", onclick: function () { runCheck(); render(); } }, "重新检查");
@@ -826,6 +860,14 @@ function vBuild() {
   var msg = S.built ? [h("b", { text: "完成。" }), "改了译文后可以重新生成。"] : p && p.qa.errors ? "生成被拦下：检查没通过。" : "检查已通过，可以生成。";
   return sheet(false, body, msg, [p && p.qa.errors ? h("button", { class: "btn ghost", id: "to-check", onclick: function () { go(3); } }, "回到检查") : null, btn]);
 }
+/* Desktop-shell lifecycle: heartbeat while the window lives, bye on
+   close. Harmless under `kotoba ui` in a normal browser. */
+function ping() { if (TOKEN) fetch("/api/ping", { headers: { "X-Kotoba-Token": TOKEN }, cache: "no-store" }).catch(function () {}); }
+ping(); setInterval(ping, 5000);
+window.addEventListener("pagehide", function () {
+  if (TOKEN) fetch("/api/bye", { method: "POST", keepalive: true,
+    headers: { "X-Kotoba-Token": TOKEN, "Content-Type": "application/json" }, body: "{}" }).catch(function () {});
+});
 /* boot */
 window.addEventListener("beforeunload", function (e) {
   var r = selRow();

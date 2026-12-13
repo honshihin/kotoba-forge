@@ -127,13 +127,17 @@ class DocsTest(unittest.TestCase):
     def test_readmes_state_the_same_limits(self):
         must = {
             "README.md": ["一次只处理一个项目", "日译中", "不能全自动判断",
-                          "Windows 与 macOS 尚未实机验证", "退出码"],
+                          "启动与窗口生命周期",
+                          "macOS 尚未实机验证", "退出码"],
             "README.en.md": ["one project at a time", "Japanese → Chinese",
                              "cannot be decided automatically",
-                             "Windows and macOS have not been verified",
+                             "startup and window lifecycle",
+                             "macOS has not been verified on a real machine",
                              "Exit codes"],
             "README.ja.md": ["一度に 1 プロジェクトだけ", "日本語→中国語",
-                             "自動では判断できません", "Windows と macOS は未検証",
+                             "自動では判断できません",
+                             "起動とウィンドウのライフサイクル",
+                             "macOS は実機未検証",
                              "終了コード"],
         }
         for name, phrases in must.items():

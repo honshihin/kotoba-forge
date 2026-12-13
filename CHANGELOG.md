@@ -1,5 +1,59 @@
 # Changelog / 更新日志
 
+## v0.3.1 — 2026-12-13
+
+- Desktop interface. The local UI now looks like desktop software: the
+  five steps on the left (choose a game, extract text, translate,
+  check, build) show each step's real result directly, a three-column
+  translation workbench (batches / entries / the current entry's editor
+  and checks), check statistics (must-fix / suggestions / protected
+  plugin identifiers / batches), a status bar that always shows
+  progress and QA results, and the model connection in a side drawer.
+  No feature was added or removed in the pipeline itself: extraction
+  and remap, batch filters/search/paging, atomic saves with conflict
+  checks, import, optional model translation, QA jump-back, dry-run
+  and build, font subsetting and the CLI all remain, and the
+  CSP/token/Host checks are unchanged.
+- Window lifecycle for the desktop shell: the page sends a tokened
+  heartbeat (`/api/ping`) while the window lives and a bye
+  (`/api/bye`) on pagehide, so the desktop launcher judges by the page
+  alone instead of watching the browser process — no false "the window
+  failed to open" dialog, a short grace period after closing so a
+  reload survives, and the local server never exits while a model or
+  write job is running.
+- Windows x64 portable package on GitHub Releases
+  (`KOTOBA-FORGE-v0.3.1-windows-x64.zip`): unzip into an ordinary
+  folder and double-click `KOTOBA FORGE.exe`, no Python install and no
+  administrator rights. The interface is shown by the system's
+  Microsoft Edge and runs only on this computer at `127.0.0.1`; the
+  package is not code-signed, so SmartScreen may stop it once.
+  fontTools is bundled (TTF/OTF directly); WOFF2 needs brotli, which
+  the package does not bundle, so WOFF2 cannot be subset yet. Not on
+  PyPI.
+- Verification scope, stated plainly: the maintainer confirmed the
+  pre-release desktop test package on a real Windows machine for
+  startup and window lifecycle. That is not a full Windows run — the
+  complete translation workflow and font subsetting have not been
+  verified item by item on real Windows, macOS has not been verified
+  on a real machine, and real provider keys have not been tested
+  provider by provider (the model client is still verified against a
+  local mock service only).
+  桌面界面：左侧五步（选游戏 → 抽文字 → 翻译 → 检查 → 生成）直接显示每步
+  真实结果，三栏翻译工作台（翻译包／条目／当前条目编辑与检查）、检查统计、
+  底部状态栏常驻进度与 QA 结果、模型连接收进右侧抽屉；管线功能无增减，
+  CLI、CSP／令牌／Host 检查都不变。桌面窗口生命周期：页面带令牌心跳
+  （`/api/ping`）、关页发 `/api/bye`，启动层只认页面、不盯浏览器进程，
+  不再误报「窗口没能打开」，关窗留短宽限防刷新，模型或写任务进行中绝不
+  退出。GitHub Releases 提供 Windows x64 便携包
+  `KOTOBA-FORGE-v0.3.1-windows-x64.zip`：解压双击 `KOTOBA FORGE.exe`，
+  免装 Python、不用管理员权限；界面由系统自带的 Microsoft Edge 显示，
+  只在本机 `127.0.0.1` 运行；包无代码签名，SmartScreen 可能拦一次；
+  包内带 fontTools（TTF/OTF 直接裁），WOFF2 需要 brotli、本包未带，
+  暂裁不了。未发布到 PyPI。验证范围说清：维护者已在 Windows 实机确认
+  发布前桌面测试包的启动与窗口生命周期没问题；这不等于 Windows 全流程
+  ——完整翻译流程与字体裁剪尚未在 Windows 实机逐项验证，macOS 尚未
+  实机验证，真实厂家 Key 未逐家实测（模型接口仍只用本机模拟服务验收）。
+
 ## v0.3.0 — 2026-12-10
 
 - New local UI, `kotoba ui`. A five-step

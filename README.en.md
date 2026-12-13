@@ -79,6 +79,20 @@ qa ◀── batch-001-zh.json … ── backfill ──▶ build/data/*.json +
 font-subset ──▶ charset.txt + subset fonts
 ```
 
+## Windows desktop build (v0.3.1)
+
+On Windows x64, download `KOTOBA-FORGE-v0.3.1-windows-x64.zip` for
+v0.3.1 from [GitHub Releases](https://github.com/honshihin/kotoba-forge/releases), unzip it into an ordinary
+folder (non-ASCII names and spaces are fine) and double-click
+`KOTOBA FORGE.exe`. No Python install, no administrator rights. The
+source and command-line route is in Quick start below; it is not on
+PyPI yet.
+
+- The interface is shown by the system's Microsoft Edge and runs only on this computer at `127.0.0.1`; it is not a website. Without Edge it asks before falling back to the default browser.
+- The package is not code-signed, so SmartScreen may stop it once: when you downloaded it from this repository only, choose "More info -> Run anyway".
+- fontTools is bundled, so TTF/OTF subsetting works directly; WOFF2 needs brotli, which this package does not bundle, so WOFF2 cannot be subset yet.
+- Verification scope, stated plainly: the maintainer confirmed the pre-release desktop test package on a real Windows machine for startup and window lifecycle; the full translation workflow and font subsetting have not been verified item by item on real Windows, macOS has not been verified on a real machine, and real provider keys have not been tested provider by provider.
+
 ## Quick start
 
 ```bash
@@ -147,7 +161,13 @@ Since v0.3.0 there is a real local UI: `kotoba ui`. The interface
 follows five steps — choose a game, extract text,
 translate, check, build the Chinese edition — with a translation
 workbench inside the translate and check steps. It handles one project
-at a time, and the existing CLI commands remain.
+at a time, and the existing CLI commands remain. v0.3.1 gives it a
+desktop-software layout: the five steps on the left show each step's
+result directly, a three-column workbench (batches / entries / the
+current entry's editor and checks), a status bar with progress and QA
+results, and the model connection in a side drawer; the desktop build
+uses a page heartbeat to tell the window is still open, and the local
+server exits after the window closes.
 
 ```bash
 kotoba ui
@@ -174,8 +194,9 @@ and is never stored; public endpoints must be https, http is only for
 this computer or a private network. With a cloud API the game text goes
 to the service you entered, at their prices, and some providers filter
 content — refused lines are left untranslated, not fatal. File import
-and export remain. No real provider key has been used to verify this
-yet; Windows and macOS have not been verified on real machines.
+and export remain. Real provider keys have not been tested provider by
+provider; for the Windows verification scope see the desktop section
+above, and macOS has not been verified on a real machine.
 
 ## Limitations
 
@@ -188,7 +209,7 @@ yet; Windows and macOS have not been verified on real machines.
 - Plugin-specific control codes are not in the built-in table; letter codes with a `[...]` parameter are still compared by name and parameter, other syntaxes are not understood.
 - T ids are positional; after a game update use `kotoba remap`.
 - Replacing several build files is not a transaction: if the process is killed, a mix of old and new files and a `.kotoba-backup-*` directory may remain.
-- Developed on Linux (Python 3.12); CI runs Python 3.10-3.12 on Ubuntu. Windows and macOS have not been verified on real machines.
+- Developed on Linux (Python 3.12); CI runs Python 3.10-3.12 on Ubuntu. On Windows the maintainer has only confirmed the desktop test package's startup and window lifecycle on a real machine; the full translation workflow and font subsetting have not been verified item by item on real Windows, and macOS has not been verified on a real machine.
 
 ## Demo
 
@@ -203,7 +224,8 @@ golden test.
 ## Roadmap (plans, not current features)
 
 - v0.1, v0.2 — released
-- v0.3.0 — local UI + optional model interface, including the v0.2.1 safety patch (current version)
+- v0.3.0 — local UI + optional model interface, including the v0.2.1 safety patch
+- v0.3.1 — desktop interface + Windows x64 portable package (current version)
 - v0.3.x — cross-platform CI, PyPI release, output format fidelity
 - v0.4 — open plugin-rule library + `inspect` risk report + offline HTML report
 - v0.4.x — stable keys, language pairs, CSV / ParaTranz / PO interchange
