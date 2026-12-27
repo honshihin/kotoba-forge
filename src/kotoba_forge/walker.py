@@ -134,10 +134,19 @@ def process_commands(cmds, loc, fn):
             p[1] = fn(p[1], loc + ":rename") or p[1]
 
 
+# Files whose "name" is an editor-side identifier plugins may look up
+# by exact string (e.g. <action:Name> notes resolving to a common
+# event), not player-visible text. Translating it silently breaks
+# those lookups, so it is never walked. Other DB_FIELDS still are.
+NAME_IS_IDENTIFIER_FILES = frozenset({"commonevents.json"})
+
+
 def process_db(obj, fname, fn):
     if not isinstance(obj, dict):
         return
     for k in DB_FIELDS:
+        if k == "name" and fname.lower() in NAME_IS_IDENTIFIER_FILES:
+            continue
         v = obj.get(k)
         if isinstance(v, str):
             obj[k] = fn(v, f"{fname}:{obj.get('id')}.{k}") or v

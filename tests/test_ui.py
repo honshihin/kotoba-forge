@@ -101,11 +101,11 @@ class UITest(unittest.TestCase):
     def test_demo_flow_and_source_untouched(self):
         before = snapshot(os.path.join(self.d.game, "data")), snapshot(os.path.join(self.d.game, "js"))
         r = self.open_extract()
-        self.assertEqual((r["entries"], r["batches"]), (36, 1))
+        self.assertEqual((r["entries"], r["batches"]), (35, 1))
         # pagination
         s, _, page = self.req("GET", "/api/entries?offset=0&limit=5")
-        self.assertEqual((page["total"], len(page["rows"])), (36, 5))
-        s, _, page2 = self.req("GET", "/api/entries?offset=35&limit=5")
+        self.assertEqual((page["total"], len(page["rows"])), (35, 5))
+        s, _, page2 = self.req("GET", "/api/entries?offset=34&limit=5")
         self.assertEqual(len(page2["rows"]), 1)
         # bad import writes nothing
         bad = json.dumps([{"id": "T00001", "zh": "勇者"}]).encode()  # no jp
@@ -123,14 +123,14 @@ class UITest(unittest.TestCase):
         s, _, rep = self.req("POST", "/api/import",
                              json.dumps(zh, ensure_ascii=False).encode(),
                              headers={"X-File-Name": "batch-001-zh.json"})
-        self.assertEqual(rep["files"][0]["accepted"], 36)
+        self.assertEqual(rep["files"][0]["accepted"], 35)
         s, _, chk = self.req("GET", "/api/check")
         self.assertEqual(chk["errors"], 0)
         s, _, prev = self.req("GET", "/api/preview")
-        self.assertEqual(prev["replaced"], 35)
+        self.assertEqual(prev["replaced"], 34)
         self.assertFalse(os.path.exists(os.path.join(self.d.game, "kotoba-build", "data")))
         s, _, built = self.req("POST", "/api/build", {})
-        self.assertEqual(s, 200); self.assertEqual(built["replaced"], 35)
+        self.assertEqual(s, 200); self.assertEqual(built["replaced"], 34)
         self.assertTrue(os.path.isfile(os.path.join(
             self.d.game, "kotoba-build", "build-manifest.json")))
         after = snapshot(os.path.join(self.d.game, "data")), snapshot(os.path.join(self.d.game, "js"))

@@ -1,5 +1,17 @@
 # Changelog / 更新日志
 
+## Unreleased
+
+- Fix: `CommonEvents.json` entry names are no longer extracted for
+  translation or backfilled. Those names are identifiers that plugins
+  look up by name (e.g. `<action:...>` references), not player-visible
+  text; translating one silently broke the matching plugin behaviour
+  (in one real game, 19 ARPG actions keyed to common-event names
+  stopped working). Dialogue inside common events is still translated
+  as before, and `name` fields in other database files (items, skills,
+  …) are still translated. Covered by a new regression test built from
+  synthetic data only.
+
 ## v0.3.1 — 2026-12-13
 
 - Desktop interface. The local UI now looks like desktop software: the

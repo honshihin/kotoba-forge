@@ -150,7 +150,7 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(s, 200)
         job = self.wait_job()
         self.assertEqual((job["state"], job["done"], job["failed"], job["total"]),
-                         ("done", 36, 0, 36))
+                         ("done", 35, 0, 35))
         self.assertNotIn(KEY, json.dumps(job))
         # only universal fields, auth header sent, no absolute paths in prompt
         sent = [q for q in self.mock.requests if entries_of(q["body"])]
@@ -190,7 +190,7 @@ class ModelTest(unittest.TestCase):
         self.setup_game(handler)
         self.req("POST", "/api/model-start", self.cfg(size=100))
         job = self.wait_job()
-        self.assertEqual((job["state"], job["done"]), ("done", 36))
+        self.assertEqual((job["state"], job["done"]), ("done", 35))
 
     def test_refused_line_is_split_out_not_fatal(self):
         def handler(body, n):
@@ -200,7 +200,7 @@ class ModelTest(unittest.TestCase):
         self.setup_game(handler)
         self.req("POST", "/api/model-start", self.cfg(size=25))
         job = self.wait_job()
-        self.assertEqual((job["state"], job["done"], job["failed"]), ("done", 35, 1))
+        self.assertEqual((job["state"], job["done"], job["failed"]), ("done", 34, 1))
         self.assertNotIn("T00002", self.zh())
 
     def test_bad_json_chunk_left_untranslated(self):
@@ -213,7 +213,7 @@ class ModelTest(unittest.TestCase):
         self.setup_game(handler)
         self.req("POST", "/api/model-start", self.cfg(size=4))
         job = self.wait_job()
-        self.assertEqual((job["state"], job["done"], job["failed"]), ("done", 32, 4))
+        self.assertEqual((job["state"], job["done"], job["failed"]), ("done", 31, 4))
 
     def test_missing_entries_and_resume_skips_done(self):
         def partial(body, n):
@@ -223,7 +223,7 @@ class ModelTest(unittest.TestCase):
         self.setup_game(partial)
         self.req("POST", "/api/model-start", self.cfg(size=100))
         job = self.wait_job()
-        self.assertEqual((job["done"], job["failed"]), (35, 1))
+        self.assertEqual((job["done"], job["failed"]), (34, 1))
         # resume: only the missing line is sent again
         self.mock.handler = lambda b, n: good_reply(b)
         self.mock.requests.clear()
@@ -236,7 +236,7 @@ class ModelTest(unittest.TestCase):
         self.mock.requests.clear()
         self.req("POST", "/api/model-start",
                  self.cfg(size=100, scope="batch-001", retranslate=True))
-        self.assertEqual(self.wait_job()["done"], 36)
+        self.assertEqual(self.wait_job()["done"], 35)
 
     def test_cancel_between_requests(self):
         def slow(body, n):
@@ -248,7 +248,7 @@ class ModelTest(unittest.TestCase):
         self.req("POST", "/api/model-cancel", {})
         job = self.wait_job()
         self.assertEqual(job["state"], "cancelled")
-        self.assertLess(job["done"], 36)
+        self.assertLess(job["done"], 35)
 
     def test_external_edit_conflict_stops_job(self):
         zh_p = os.path.join(self.d.game, "kotoba-work", "batches", "batch-001-zh.json")
